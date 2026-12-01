@@ -102,7 +102,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_margin="5dp"
-                    android:secondaryProgressTint="#EB4293" />
+                    android:max="100"
+                    android:scaleY="4" />
 
             </LinearLayout>
         </androidx.cardview.widget.CardView>
@@ -140,6 +141,7 @@
                 android:orientation="vertical">
 
                 <RadioGroup
+                    android:id="@+id/grupo"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent">
 

@@ -2,12 +2,14 @@ package com.example.projetopdmii;
 
 import android.annotation.SuppressLint;
 import android.content.Intent;
+import android.graphics.Color;
 import android.os.Bundle;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.Button;
 import android.widget.ProgressBar;
 import android.widget.RadioButton;
+import android.widget.RadioGroup;
 import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
@@ -26,7 +28,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
 
-public class Tela05_quiz extends AppCompatActivity implements View.OnClickListener {
+public class Tela05_quiz extends AppCompatActivity implements View.OnClickListener, RadioGroup.OnCheckedChangeListener {
     private DrawerLayout drawerLayout;
     private NavigationView navigationView;
     private ActionBarDrawerToggle toggle;
@@ -44,6 +46,11 @@ public class Tela05_quiz extends AppCompatActivity implements View.OnClickListen
 
     private Button verificar, proximo;
 
+    private RadioGroup grupo;
+
+    private String escolha, gabarito;
+
+
     @SuppressLint("MissingInflatedId")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -56,10 +63,14 @@ public class Tela05_quiz extends AppCompatActivity implements View.OnClickListen
             return insets;
         });
 
+        grupo = findViewById(R.id.grupo);
+        grupo.setOnCheckedChangeListener(this);
+
         progressBar = findViewById(R.id.progressBar);
 
         verificar = findViewById(R.id.button2);
         proximo = findViewById(R.id.button3);
+
 
         verificar.setOnClickListener(this);
         proximo.setOnClickListener(this);
@@ -128,28 +139,37 @@ public class Tela05_quiz extends AppCompatActivity implements View.OnClickListen
         });
 
 
+        montando_perguntas();
+        n_questao = 0;
+        indice_lista = 0;
+        n_acertos = 0;
+        n_erros =0;
+
+
+
+        carregar_peguntas();
+
+
 
     }
     public void montando_perguntas (){
         lista_perguntas = new ArrayList<Pergunta>();
-        lista_perguntas.add(new Pergunta("Qual o melhor pokemon do mundo?","Zorua","Ditto","Rayquaza","MewTwo","Zorua"));
-        lista_perguntas.add(new Pergunta("Quem é o melhor personagem de Naruto?","Naruto, que é o protagonista","Sasukeque, é o antagonista","Madara, vilão que usa hack","Rock Lee, personagem secundário","Rock Lee"));
-        lista_perguntas.add(new Pergunta("O que fazer quando aparecer uma aranha na sua casa?","Enfrenta","Aceita a morte","Ignora","Chama o homem-aranha","Aceitar a morte"));
-        lista_perguntas.add(new Pergunta("Quem a baixo não é digno de receber o nome de chocolate?","Chocolate quente","Sorvete de chocolate","Bolo de Chocolate","A fantástica Fabrica de Chocolate","Sorvete de chocolate"));
-        lista_perguntas.add(new Pergunta("O que fazer em um dia livre ?","Sair com os amigos (com comida envolvida)","Sair com os amigos (sem comida envolvida)","Ficar enfiado dentro de casa","Ficar estudando","Ficar enfiado dentro de casa"));
-        lista_perguntas.add(new Pergunta("Qual o meu personagem favorito de Naruto Ultimate Ninja Storm 4","Ino, uma diva","Sasuke, infelizmente","Deidara, usa hack","Shisui, mata um com um combo ","Sasuke, infelizmente"));
-        lista_perguntas.add(new Pergunta("Qual o problema do studio Ghibli?","Aya e a Bruxa, filme em 3D","Todo ano o Miyasaki ameça de aposentar"," Muito tempo de espera","É perfeito demais, ai fica injusto com os outros studios","É perfeito demais, ai fica injusto com os outros studios"));
-        lista_perguntas.add(new Pergunta("Qual minha pelúcia favorita?","Forfix","Mondronguinho","Pingu","Godlla","Forfix"));
-        lista_perguntas.add(new Pergunta("Meu mascote é?","Um fantasma","Um pinguim","Um ovo","Um coelho","Um ovo"));
-        lista_perguntas.add(new Pergunta("Você gostou do app é?","sim","claro","Tô certo","Totalmente","Tô certo"));
+        lista_perguntas.add(new Pergunta("Qual o melhor pokemon do mundo?","Zorua","Ditto","Rayquaza","MewTwo","A"));
+        lista_perguntas.add(new Pergunta("Quem é o melhor personagem de Naruto?","Naruto, que é o protagonista","Sasukeque, é o antagonista","Madara, vilão que usa hack","Tobi, uma das várias personalidades do vilão principal secundário","D"));
+        lista_perguntas.add(new Pergunta("O que fazer quando aparecer uma aranha na sua casa?","Enfrenta","Aceita a morte","Ignora","Chama o homem-aranha","D"));
+        lista_perguntas.add(new Pergunta("Quem a baixo não é digno de receber o nome de chocolate?","Chocolate quente","Sorvete de chocolate","Bolo de Chocolate","A fantástica Fabrica de Chocolate","B"));
+        lista_perguntas.add(new Pergunta("O que fazer em um dia livre ?","Sair com os amigos (com comida envolvida)","Sair com os amigos (sem comida envolvida)","Ficar enfiado dentro de casa","Ficar estudando","C"));
+        lista_perguntas.add(new Pergunta("Qual o meu personagem favorito de Naruto Ultimate Ninja Storm 4","Ino, uma diva","Sasuke, infelizmente","Deidara, usa hack","Shisui, mata um com um combo ","B"));
+        lista_perguntas.add(new Pergunta("Qual o problema do studio Ghibli?","Aya e a Bruxa, filme em 3D","Todo ano o Miyasaki ameça de aposentar"," Muito tempo de espera","É perfeito demais, ai fica injusto com os outros studios","A"));
+        lista_perguntas.add(new Pergunta("Qual minha pelúcia favorita?","Forfix","Mondronguinho","Pingu","Godlla","A"));
+        lista_perguntas.add(new Pergunta("Meu mascote é?","Um fantasma","Um pinguim","Um ovo","Um coelho","C"));
+        lista_perguntas.add(new Pergunta("Você gostou do app é?","sim","claro","Tô certo","Totalmente","C"));
         Collections.shuffle(lista_perguntas);
 
     }
 
     public void carregar_peguntas(){
-        montando_perguntas();
-        n_questao = 0;
-        indice_lista = 0;
+
         pergunta.setText(lista_perguntas.get(indice_lista).getPergunta());
         opcao1.setText(lista_perguntas.get(indice_lista).getOpcaoA());
         opcao2.setText(lista_perguntas.get(indice_lista).getOpcaoB());
@@ -157,11 +177,66 @@ public class Tela05_quiz extends AppCompatActivity implements View.OnClickListen
         opcao4.setText(lista_perguntas.get(indice_lista).getOpcaoD());
         n_questao++;
 
-        contagem.setText("Perguntas: "+ Integer.toString(n_questao)+" / 20");
+        contagem.setText("Perguntas: "+ Integer.toString(n_questao)+" / 10");
+
+        proximo.setEnabled(false);
+        verificar.setEnabled(true);
+
+        gabarito = lista_perguntas.get(indice_lista).getGabarito();
+
+
+
+
+
     }
 
     @Override
     public void onClick(View view) {
+        if(view == verificar){
+            proximo.setEnabled(true);
+            corrigir(escolha,gabarito);
+            verificar.setEnabled(false);
 
+
+        }
+        if(view == proximo ){
+            progressBar.setProgress(progressBar.getProgress()+10);
+           bnt_proximo();
+        }
+
+
+    }
+
+    public void bnt_proximo(){
+        indice_lista++;
+        carregar_peguntas();
+
+
+    }
+    public void corrigir(String escolha, String gabarito){
+        if(escolha == gabarito){
+            n_acertos++;
+            contagem_acertos.setText("Acertos: "+ Integer.toString(n_acertos));
+        }else {
+            n_erros++;
+            contagem_erro.setText("Erros: "+ Integer.toString(n_erros));
+        }
+    }
+
+    @Override
+    public void onCheckedChanged(@NonNull RadioGroup radioGroup, int i) {
+        if(i==opcao1.getId()){
+            escolha = "A" ;
+
+        } else if (i==opcao2.getId()) {
+            escolha = "B";
+
+        } else if (i==opcao3.getId()) {
+            escolha = "C";
+
+        }else{
+            escolha = "D";
+
+        }
     }
 }
